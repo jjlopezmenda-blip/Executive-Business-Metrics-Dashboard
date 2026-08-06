@@ -11,18 +11,18 @@ LOGO_PATH = "assets/logo.png"
 os.path.exists(LOGO_PATH)
 st.sidebar.image(LOGO_PATH)
 
-st.title("📊 Historical Executive Business Metrics Dashboard")
-st.write("Analyze preloaded historical data or upload new operational sheets.")
+# st.title("📊 Historical Executive Business Metrics Dashboard")
+# st.write("Analyze preloaded historical data or upload new operational sheets.")
 
-dataset = {}
+datasets = {}
 PRELOAD_DIR = "historical_data"
 
 all_excel_files = glob(os.path.join(PRELOAD_DIR, "*.xlsx"))
 
 for file in all_excel_files:
      file_name = os.path.basename(file)
-     dataset[file_name] = pd.read_excel(file)
-     st.dataframe(dataset[file_name])
+     datasets[file_name] = pd.read_excel(file)
+
 
 # # --- USER FILE UPLOADER (OPTIONAL / ADDITIONAL) ---
 # uploaded_files = st.file_uploader(
@@ -35,11 +35,11 @@ for file in all_excel_files:
 #     for file in uploaded_files:
 #         datasets[file.name] = pd.read_excel(file)
 #
-if not dataset:
+if not datasets:
      st.info("👋 No historical data found and no files uploaded. Please add Excel files to begin.")
      st.stop()
 else:
-     st.sidebar.caption(f"📁 Active Dataset Pool: **{len(dataset)}** file(s) available")
+     st.sidebar.caption(f"📁 Active Dataset Pool: **{len(datasets)}** file(s) available")
 
 
 
@@ -68,9 +68,9 @@ uploaded_files = st.file_uploader(
 )
 
 # Initialize a dictionary to store parsed data: {"filename.xlsx": dataframe}
-datasets = {}
+# datasets = {}
 
-if uploaded_files:
+if uploaded_files or all_excel_files:
      # 2. Loop through each uploaded file and convert it into a Pandas DataFrame
      for file in uploaded_files:
           name = file.name
@@ -89,6 +89,8 @@ else:
 st.sidebar.header("Control Panel")
 
 # 1. Get a list of uploaded file names from our dictionary keys
+
+
 file_options = list(datasets.keys())
 
 # 2. Create a dropdown select box in the sidebar
