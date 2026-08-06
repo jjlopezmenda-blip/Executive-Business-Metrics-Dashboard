@@ -153,9 +153,13 @@ def sales(active_df):
           longs_total = active_df["Longs"].sum()
           chairs_total = active_df["Chairs"].sum()
 
-     st.write(f"This were a Total of {rounds_total} Rounds")
-     st.write(f"There was a Total of {longs_total} Longs")
-     st.write(f"There was a Total of {chairs_total} Chairs")
+
+
+     sales_metrics["Rounds"] = rounds_total
+     sales_metrics["Longs"] = longs_total
+     sales_metrics["Chairs"] = chairs_total
+
+
 
 
      # --- 4. PATTERN-MATCHED PRODUCT SALES ("Main" COLUMN) ---
@@ -166,7 +170,9 @@ def sales(active_df):
      main_series_lower = active_df["Main"].astype(str).str.lower()
      amount_of_occurences = len(main_series_lower)
 
-     st.write(f"There was {amount_of_occurences} occurrences of pattern products")
+
+     sales_metrics["Amount of Occurrences"] = amount_of_occurences
+
 
      st.sidebar.header("🎯 Dashboard Customization")
      all_sales_keys = list(sales_metrics.keys())
@@ -177,6 +183,14 @@ def sales(active_df):
      for sales in selected_sales:
           if sales == "Total Revenue":
                st.write(f"Total Revenue - ${(sales_metrics["Total Revenue"])}")
+          elif sales == "Rounds":
+               st.write(f"We sold - {(sales_metrics["Rounds"])} round tables")
+          elif sales == "Longs":
+               st.write(f"We sold - {(sales_metrics["Longs"])} long tables")
+          elif sales == "Chairs":
+               st.write(f"We sold - {(sales_metrics["Chairs"])} chairs")
+          elif sales == "Amount of Occurrences":
+               st.write(f"We sold {(amount_of_occurences)} pattern products")
           else:
                st.write(sales_metrics[sales])
 
